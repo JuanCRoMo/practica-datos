@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica de SQL avanzado · 30 minutos al día</title>
+  <meta name="description" content="Ejercicios de SQL avanzado (CTE, funciones de ventana, joins) que corren en el navegador, con datos de calidad del agua y domicilios.">
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="sql.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>🧮 SQL en 30 minutos</h1>
+      <nav>
+        <a href="../">Inicio</a>
+        <a href="../videos/">Videos con IA</a>
+      </nav>
+      <span class="espacio"></span>
+      <div class="sesion" id="sesion">
+        <span id="reloj" class="reloj" title="Tiempo de la sesión de hoy">30:00</span>
+        <button class="boton" id="btnReloj" type="button">▶ Empezar sesión</button>
+        <span class="pequeno" id="resumenDia"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="contenedor diseno">
+    <aside class="lateral" id="lateral">
+      <div class="progreso">
+        <div class="pequeno"><b id="progresoTexto">0 de 0</b> resueltos</div>
+        <div class="barra"><div class="barra-relleno" id="progresoBarra"></div></div>
+      </div>
+      <nav id="listaEjercicios" aria-label="Ejercicios"></nav>
+      <div class="lateral-acciones">
+        <button class="boton" type="button" id="btnLibre">🧪 Zona libre</button>
+        <button class="boton" type="button" id="btnReiniciar">Reiniciar progreso</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="mensaje info" id="cargando">Cargando la base de datos en tu navegador…</div>
+
+      <section class="tarjeta" id="panelEjercicio">
+        <div class="titulo-ejercicio">
+          <span class="etiqueta" id="etiquetaNivel"></span>
+          <span class="etiqueta" id="etiquetaBase"></span>
+          <span class="estado" id="estadoEjercicio"></span>
+        </div>
+        <h2 id="tituloEjercicio">Elige un ejercicio</h2>
+        <div id="enunciado"></div>
+        <details id="concepto"><summary>📘 Concepto clave</summary><div id="conceptoTexto" class="pequeno"></div></details>
+      </section>
+
+      <section class="tarjeta">
+        <label for="editor" class="pequeno">Tu consulta (Ctrl + Enter para ejecutar)</label>
+        <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10"></textarea>
+        <div class="acciones">
+          <button class="boton" type="button" id="btnEjecutar">▶ Ejecutar</button>
+          <button class="boton principal" type="button" id="btnComprobar">✔ Comprobar</button>
+          <button class="boton" type="button" id="btnPista">💡 Pista</button>
+          <button class="boton" type="button" id="btnSolucion">👁 Ver solución</button>
+          <button class="boton" type="button" id="btnSiguiente">Siguiente →</button>
+        </div>
+        <div id="pistas"></div>
+        <div id="mensaje"></div>
+        <div id="solucion" class="oculto">
+          <div class="pequeno">Una solución posible (hay otras que también son correctas):</div>
+          <pre class="codigo-solucion" id="solucionTexto"></pre>
+          <button class="boton" type="button" id="btnCopiarSolucion">Pasar al editor</button>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h3 style="margin-top:0">Resultado</h3>
+        <div class="pequeno" id="infoResultado">Ejecuta una consulta para ver el resultado.</div>
+        <div class="tabla-scroll" id="resultado"></div>
+      </section>
+
+      <section class="tarjeta">
+        <h3 style="margin-top:0">Tablas disponibles</h3>
+        <p class="pequeno">Los datos son <b>inventados</b> para practicar. Están inspirados en la vigilancia de la calidad del agua (IRCA, Resolución 2115 de 2007) y en domicilios en Medellín, pero los números, acueductos, comercios y personas no son reales.</p>
+        <div id="esquema" class="rejilla"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pie pequeno">
+    Todo corre en tu navegador con <a href="https://sql.js.org/" rel="noopener">sql.js</a> (SQLite). Tu progreso se guarda solo en este navegador.
+  </footer>
+
+  <script src="vendor/sql-wasm.js"></script>
+  <script src="datos.js"></script>
+  <script src="ejercicios.js"></script>
+  <script src="comparar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica de videos con IA · evaluación y portafolio</title>
+  <meta name="description" content="Retos cortos para crear y evaluar videos y música hechos con IA, una rúbrica de evaluación y una guía para armar un portafolio honesto.">
+  <link rel="stylesheet" href="../estilos.css">
+  <style>
+    .criterio { border-top: 1px solid var(--borde); padding: 10px 0; }
+    .criterio:first-child { border-top: 0; }
+    .criterio h4 { margin: 0 0 4px; }
+    .escala { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+    .escala label { border: 1px solid var(--borde); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; }
+    .escala input { margin-right: 4px; }
+    .anclas { font-size: 0.85rem; color: var(--texto-2); margin: 0; padding-left: 18px; }
+    .campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .campo input, .campo textarea, .campo select {
+      font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--borde); background: var(--codigo); color: var(--texto);
+    }
+    .reto { border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+    .reto.hecho { background: var(--ok-fondo); }
+    .reto h4 { margin: 0 0 4px; display: flex; gap: 8px; align-items: center; }
+    .reto h4 input { transform: scale(1.2); }
+    .caso { border: 1px solid var(--borde); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .caso blockquote { margin: 8px 0; padding: 8px 12px; background: var(--codigo); border-left: 4px solid var(--acento); border-radius: 4px; }
+    .opciones label { display: block; margin: 4px 0; }
+    table.herr { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    table.herr th, table.herr td { border: 1px solid var(--borde); padding: 6px 8px; vertical-align: top; text-align: left; }
+    table.herr th { background: var(--panel-2); }
+    .indice a { margin-right: 12px; }
+    pre.plantilla { background: var(--codigo); border: 1px solid var(--borde); border-radius: 8px; padding: 10px; white-space: pre-wrap; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>🎬 Videos con IA: crear y evaluar</h1>
+      <nav>
+        <a href="../">Inicio</a>
+        <a href="../sql/">SQL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Para qué es esta página</h2>
+      <p>Las vacantes de evaluación de contenido hecho con IA (por ejemplo, revisar videos generados y sus descripciones en español) piden dos cosas: <b>haber usado de verdad</b> herramientas de video y música con IA, y <b>saber juzgar</b> con criterio y por escrito qué está bien y qué está mal. Aquí practicas las dos, en sesiones de 20 a 30 minutos, desde el navegador.</p>
+      <p class="indice pequeno">
+        <a href="#herramientas">1. Herramientas gratis</a>
+        <a href="#retos">2. Retos</a>
+        <a href="#captions">3. Evaluar descripciones</a>
+        <a href="#rubrica">4. Rúbrica y registro</a>
+        <a href="#portafolio">5. Portafolio honesto</a>
+      </p>
+    </section>
+
+    <section class="tarjeta" id="herramientas">
+      <h2>1. Herramientas con opción gratis (revisado en diciembre de 2026)</h2>
+      <p class="pequeno">Los planes gratis cambian casi cada mes. Antes de contar con una herramienta, entra y mira cuántos créditos te muestra tu cuenta. Todas funcionan desde el navegador del Chromebook. Crear la cuenta y aceptar sus términos es paso tuyo.</p>
+      <div class="tabla-scroll" style="max-height:none">
+      <table class="herr">
+        <thead><tr><th>Herramienta</th><th>Qué hace</th><th>Qué da gratis (según fuentes de nov–dic 2026)</th><th>Ojo con</th></tr></thead>
+        <tbody>
+          <tr><td><b>Google Flow</b> (modelos Veo)</td><td>Texto o imagen a video</td><td>50 créditos al día, sin acumular. Un clip con Veo 3.1 Lite cuesta unos 10 créditos, hasta 720p.</td><td>Marca invisible SynthID en todo lo que genera.</td></tr>
+          <tr><td><b>Dreamina</b> (de CapCut, con Seedance)</td><td>Texto o imagen a video</td><td>Créditos diarios gratis. Un reporte habla de 120 al día en EE. UU., sin confirmar para Colombia.</td><td>Descargar sin marca de agua es de pago. Mira el costo de cada clip antes de generar.</td></tr>
+          <tr><td><b>Hailuo</b></td><td>Texto o imagen a video</td><td>Créditos de bienvenida que vencen a los 3 días.</td><td>Las fuentes no coinciden sobre la marca de agua; revísalo en tu descarga.</td></tr>
+          <tr><td><b>Kling</b></td><td>Texto o imagen a video</td><td>Las fuentes no coinciden: una dice que da créditos diarios, otra que no hay créditos gratis recurrentes.</td><td>Confírmalo al entrar.</td></tr>
+          <tr><td><b>Runway</b></td><td>Video, edición con IA</td><td>125 créditos una sola vez (más o menos dos clips de 5 segundos).</td><td>Úsalos para un reto específico, no para explorar.</td></tr>
+          <tr><td><b>Canva</b> / <b>Adobe Express</b></td><td>Clips cortos dentro de un editor</td><td>Canva: clips de 4 s sin sonido, cupo mensual. Adobe Express: generaciones diarias, clips de 5 s.</td><td>Útiles para practicar prompts sin gastar los otros créditos.</td></tr>
+          <tr><td><b>Suno</b></td><td>Canciones con voz y letra</td><td>50 créditos al día (unas 10 canciones).</td><td>En el plan gratis las canciones son solo para uso personal, no comercial.</td></tr>
+          <tr><td><b>CapCut</b> (editor web)</td><td>Unir clips, música y subtítulos</td><td>Editor gratis en el navegador.</td><td>Algunas exportaciones gratis pueden salir con marca de agua.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pequeno"><b>Sora ya no está disponible:</b> OpenAI cerró la app y la web de Sora en abril de 2026. Si una vacante la menciona, sirve contar que usas herramientas equivalentes (Veo en Flow, Seedance en Dreamina, Kling, Hailuo) y mostrar trabajos hechos con ellas.</p>
+      <details class="pequeno"><summary>Fuentes</summary>
+        <ul>
+          <li><a href="https://scrimba.com/articles/free-ai-video-generators-2026/" rel="noopener">Scrimba: Free AI Video Generators 2026</a> (revisado en noviembre de 2026)</li>
+          <li><a href="https://dev.to/aukedh/the-free-ai-video-tools-i-actually-use-in-2026-after-sora-went-paid-dc2" rel="noopener">DEV: herramientas gratis de video con IA en 2026</a></li>
+          <li><a href="https://wavespeed.ai/blog/cost-and-billing/dreamina-pricing-2026/" rel="noopener">WaveSpeed: precios de Dreamina 2026</a></li>
+          <li><a href="https://thedroidguy.com/suno-free-credits-1290328" rel="noopener">The Droid Guy: créditos gratis de Suno</a> (actualizado en diciembre de 2026)</li>
+          <li><a href="https://www.cbsnews.com/news/sora-ai-openai-discontinues" rel="noopener">CBS News: OpenAI cierra la app de Sora</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="tarjeta" id="retos">
+      <h2>2. Retos cortos</h2>
+      <p class="pequeno">Uno por sesión. Marca el reto cuando lo termines y registra el resultado en la rúbrica (sección 4). Tu avance se guarda en este navegador.</p>
+      <div id="listaRetos"></div>
+    </section>
+
+    <section class="tarjeta" id="captions">
+      <h2>3. Práctica de evaluación de descripciones (sin gastar créditos)</h2>
+      <p>Muchas tareas de evaluación consisten en comparar lo que <b>de verdad</b> muestra un video con la descripción escrita (caption). Abajo tienes la escena real y una descripción para revisar. Marca todos los problemas que veas y luego compara con la respuesta.</p>
+      <div id="listaCasos"></div>
+      <p class="pequeno" id="puntajeCasos"></p>
+    </section>
+
+    <section class="tarjeta" id="rubrica">
+      <h2>4. Rúbrica de evaluación y registro de tus clips</h2>
+      <p class="pequeno">Califica de 1 a 5. Escribe siempre <b>por qué</b>: en una evaluación real, una nota sin justificación vale poco. Indica el segundo exacto de cada error (por ejemplo, "0:03 la mano tiene seis dedos").</p>
+      <form id="formEval">
+        <div class="rejilla">
+          <div class="campo"><label for="evNombre">Nombre del clip</label><input id="evNombre" required placeholder="Ej.: hongos ostra time-lapse v2"></div>
+          <div class="campo"><label for="evHerr">Herramienta y modelo</label><input id="evHerr" placeholder="Ej.: Flow, Veo 3.1 Lite"></div>
+        </div>
+        <div class="campo"><label for="evPrompt">Prompt que usaste</label><textarea id="evPrompt" rows="3"></textarea></div>
+        <div id="criterios"></div>
+        <div class="campo"><label for="evNotas">Errores con segundo exacto y qué cambiarías en el prompt</label><textarea id="evNotas" rows="4"></textarea></div>
+        <button class="boton principal" type="submit">Guardar evaluación</button>
+        <span class="pequeno" id="promedioEval"></span>
+      </form>
+      <h3>Tus evaluaciones</h3>
+      <div id="listaEvals" class="pequeno">Todavía no has guardado ninguna.</div>
+      <div class="acciones" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="boton" type="button" id="btnCSV">Descargar CSV</button>
+        <button class="boton" type="button" id="btnMD">Copiar en Markdown (para tu portafolio)</button>
+      </div>
+    </section>
+
+    <section class="tarjeta" id="portafolio">
+      <h2>5. Portafolio honesto</h2>
+      <p>Lo que más convence a quien contrata no es un video bonito, sino ver <b>cómo piensas</b>: qué pediste, qué salió mal, cómo lo notaste y cómo lo corregiste.</p>
+      <ul class="lista-check">
+        <li>✅ Muestra solo trabajos que hiciste tú, con la fecha real y la herramienta real.</li>
+        <li>✅ Di que es contenido generado con IA, y si tiene marca de agua del plan gratis, déjala.</li>
+        <li>✅ Para cada pieza: prompt, intentos, errores encontrados (con segundo) y tu evaluación con la rúbrica.</li>
+        <li>✅ Incluye al menos una pieza que salió mal y explica por qué. Eso demuestra criterio de evaluador.</li>
+        <li>✅ Escribe "uso estas herramientas desde [mes y año]" en vez de decir años de experiencia que no tienes.</li>
+        <li>❌ No subas canciones del plan gratis de Suno como si fueran para uso comercial.</li>
+        <li>❌ No uses caras ni voces de personas reales sin su permiso.</li>
+      </ul>
+      <h3>Plantilla para cada pieza</h3>
+      <pre class="plantilla" id="plantilla">## [Nombre de la pieza]
+- Fecha: [día/mes/año]
+- Herramienta y modelo: [ej.: Google Flow, Veo 3.1 Lite]
+- Objetivo: [qué quería mostrar]
+- Prompt final: "[...]"
+- Intentos: [número] · Tiempo total: [minutos]
+- Errores que encontré: [0:02 el frasco cambia de forma; 0:05 el texto dice "Agau"]
+- Qué cambié en el prompt y por qué: [...]
+- Evaluación (1 a 5): fidelidad [ ] · coherencia [ ] · física/anatomía [ ] · calidad visual [ ] · audio [ ] · texto en pantalla [ ]
+- Lo que aprendí: [...]
+- Aviso: contenido generado con IA.</pre>
+      <button class="boton" type="button" id="btnPlantilla">Copiar plantilla</button>
+      <p class="pequeno">Puedes publicar tus piezas en tu página de GitHub (un archivo por pieza) y poner el enlace en tu hoja de vida.</p>
+    </section>
+  </main>
+
+  <footer class="pie pequeno">Tu avance, tus respuestas y tus evaluaciones se guardan solo en este navegador.</footer>
+  <script src="videos.js"></script>
+</body>
+</html>
