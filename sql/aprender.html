@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprende SQL paso a paso</title>
+  <meta name="description" content="Curso de SQL paso a paso, desde cero hasta funciones de ventana, con ejemplos que corren en el navegador.">
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="sql.css">
+  <style>
+    .bloque-texto p:first-child { margin-top: 0; }
+    .ejemplo, .reto-caja { border: 1px solid var(--borde); border-radius: 10px; padding: 12px; margin: 14px 0; background: var(--panel); }
+    .reto-caja { border-color: var(--acento); }
+    .ejemplo textarea, .reto-caja textarea {
+      width: 100%; resize: vertical; font-family: var(--mono); font-size: 0.92rem; line-height: 1.45;
+      background: var(--codigo); color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; padding: 8px;
+    }
+    .rotulo { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); margin-bottom: 6px; }
+    .reto-caja .rotulo { color: var(--acento); }
+    .resultado-mini { margin-top: 8px; }
+    .resultado-mini .tabla-scroll { max-height: 260px; }
+    .navegacion { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 18px; }
+    pre { background: var(--codigo); padding: 8px; border-radius: 8px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>📘 Aprende SQL paso a paso</h1>
+      <nav>
+        <a href="../">Inicio</a>
+        <a href="./">Practicar SQL</a>
+        <a href="../cursos.html">Cursos con certificado</a>
+        <a href="../videos/curso.html">Curso de videos con IA</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="contenedor diseno">
+    <aside class="lateral">
+      <div class="progreso">
+        <div class="pequeno"><b id="progresoTexto">0 de 0</b> lecciones completas</div>
+        <div class="barra"><div class="barra-relleno" id="progresoBarra"></div></div>
+      </div>
+      <nav id="listaLecciones" aria-label="Lecciones"></nav>
+      <p class="pequeno">Una lección queda completa cuando resuelves su reto. Tienes un tutor: el botón 🤖 copia tu duda con el contexto para pegarla en tu canal Tutor de Claude Duet.</p>
+    </aside>
+    <main>
+      <div class="mensaje info" id="cargando">Cargando la base de datos en tu navegador…</div>
+      <article class="tarjeta" id="leccion"></article>
+    </main>
+  </div>
+
+  <footer class="pie pequeno">Todo corre en tu navegador con sql.js (SQLite). Los datos son inventados para practicar.</footer>
+  <script src="vendor/sql-wasm.js"></script>
+  <script src="datos.js"></script>
+  <script src="lecciones.js"></script>
+  <script src="comparar.js"></script>
+  <script src="../tutor.js"></script>
+  <script src="aprender.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curso: crear y evaluar videos con IA</title>
+  <meta name="description" content="Curso paso a paso para crear y evaluar videos y música hechos con IA, con preguntas de repaso.">
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="../sql/sql.css">
+  <style>
+    .caso { border: 1px solid var(--borde); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .opciones label { display: block; margin: 6px 0; }
+    .contenido li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>🎓 Curso: videos con IA</h1>
+      <nav>
+        <a href="../">Inicio</a>
+        <a href="./">Práctica de videos</a>
+        <a href="../cursos.html">Cursos con certificado</a>
+        <a href="../sql/aprender.html">Aprender SQL</a>
+      </nav>
+    </div>
+  </header>
+  <div class="contenedor diseno">
+    <aside class="lateral">
+      <div class="progreso">
+        <div class="pequeno"><b id="progresoTexto">0 de 0</b> módulos completos</div>
+        <div class="barra"><div class="barra-relleno" id="progresoBarra"></div></div>
+      </div>
+      <nav id="listaModulos" aria-label="Módulos"></nav>
+      <p class="pequeno">Un módulo queda completo cuando respondes bien sus preguntas. El botón 🤖 copia tu duda para pegarla en tu canal Tutor de Claude Duet.</p>
+    </aside>
+    <main><article class="tarjeta" id="modulo"></article></main>
+  </div>
+  <footer class="pie pequeno">Tu avance se guarda solo en este navegador.</footer>
+  <script src="../tutor.js"></script>
+  <script src="curso.js"></script>
+</body>
+</html>

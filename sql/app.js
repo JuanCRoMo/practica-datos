@@ -27,6 +27,12 @@
     db.run(window.PracticaDatos.construirSQL());
     $("cargando").classList.add("oculto");
     pintarEsquema();
+    const hash = location.hash.match(/^#nivel-(\d)$/);
+    if (hash) {
+      const delNivel = EJERCICIOS.filter((e) => e.nivel === Number(hash[1]));
+      const primero = delNivel.find((e) => !infoEj(e.id).resuelto) || delNivel[0];
+      if (primero) { abrir(primero.id); return; }
+    }
     abrir(estado.actual === "libre" ? "libre" : (EJERCICIOS.find((e) => e.id === estado.actual) ? estado.actual : EJERCICIOS[0].id));
   }).catch((err) => {
     $("cargando").className = "mensaje error";
@@ -216,6 +222,20 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   $("btnLibre").addEventListener("click", () => abrir("libre"));
+  let ultimoMensaje = "";
+  $("btnTutor").addEventListener("click", () => {
+    const t = window.PracticaDatos.TABLAS;
+    const esquema = db ? t.agua.concat(t.domicilios).map((n) => n + "(" + db.exec("PRAGMA table_info(" + n + ")")[0].values.map((c) => c[1]).join(", ") + ")").join("\n") : "";
+    ultimoMensaje = $("mensaje").textContent.trim();
+    window.PracticaTutor.preguntar({
+      materia: "SQL",
+      donde: actual ? "Ejercicio " + actual.id + ": " + actual.titulo : "Zona libre",
+      enunciadoHtml: actual ? actual.enunciado : "",
+      esquema: esquema,
+      codigo: $("editor").value,
+      resultado: ultimoMensaje || $("infoResultado").textContent.trim()
+    });
+  });
   $("btnReiniciar").addEventListener("click", () => {
     if (!confirm("¿Borrar todo tu progreso y tus consultas guardadas en este navegador?")) return;
     estado = { ejercicios: {}, dias: {}, actual: EJERCICIOS[0].id, codigoLibre: "" };
