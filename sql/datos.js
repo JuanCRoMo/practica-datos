@@ -247,12 +247,89 @@ CREATE TABLE pedidos (
     pedidos.forEach((p) => { p[0] = pid++; });
     ins("pedidos", pedidos);
 
+
+    // ---------------- CONTACT CENTER (para preparar entrevistas) ----------------
+    sql.push(`
+CREATE TABLE campanas (
+  id INTEGER PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  tipo TEXT NOT NULL            -- 'servicio', 'ventas' o 'cobranza'
+);
+CREATE TABLE asesores (
+  id INTEGER PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  campana_id INTEGER NOT NULL REFERENCES campanas(id),
+  fecha_ingreso TEXT NOT NULL,  -- 'AAAA-MM-DD'
+  turno TEXT NOT NULL,          -- 'mañana' o 'tarde'
+  en_piloto INTEGER NOT NULL    -- 1 si usa el asistente de IA desde el 2026-11-01
+);
+CREATE TABLE llamadas (
+  id INTEGER PRIMARY KEY,
+  asesor_id INTEGER NOT NULL REFERENCES asesores(id),
+  fecha_hora TEXT NOT NULL,     -- 'AAAA-MM-DD HH:MM'
+  duracion_seg INTEGER NOT NULL,
+  motivo TEXT NOT NULL,         -- 'factura', 'falla técnica', 'cambio de plan', 'cancelación', 'información'
+  resuelta_primer_contacto INTEGER NOT NULL, -- 1 o 0
+  error_proceso INTEGER NOT NULL,            -- 1 si el control de calidad encontró un error del asesor
+  transferida INTEGER NOT NULL,              -- 1 si se pasó a otra área
+  csat INTEGER                  -- satisfacción 1 a 5, NULL si el cliente no respondió la encuesta
+);`);
+    const campanas = [[1, "Hogar servicio", "servicio"], [2, "Móvil servicio", "servicio"], [3, "Ventas portabilidad", "ventas"], [4, "Cartera", "cobranza"]];
+    ins("campanas", campanas);
+    const nombresA = ["Laura", "Juan Pablo", "Manuela", "Alejandro", "Isabella", "Samuel", "Juliana", "David", "Melissa", "Felipe",
+      "Tatiana", "Miguel", "Carolina", "Jhonatan", "Estefanía", "Julián", "Verónica", "Óscar", "Alejandra", "Nicolás",
+      "Daniela", "Héctor", "Lina", "Mauricio", "Ximena", "Fabián", "Diana", "Ricardo"];
+    const asesores = [];
+    for (let i = 1; i <= nombresA.length; i++) {
+      const anio = elegir([2024, 2025, 2025, 2026, 2026]);
+      const mesI = entero(1, anio === 2026 ? 9 : 12);
+      asesores.push([i, nombresA[i - 1] + " " + elegir(apellidos), ((i - 1) % 4) + 1,
+        anio + "-" + String(mesI).padStart(2, "0") + "-" + String(entero(1, 28)).padStart(2, "0"),
+        i % 2 === 0 ? "tarde" : "mañana", i % 3 === 0 || i % 5 === 0 ? 1 : 0]);
+    }
+    ins("asesores", asesores);
+    const motivos = ["factura", "factura", "falla técnica", "falla técnica", "cambio de plan", "cancelación", "información", "información"];
+    const llamadas = [];
+    const iniL = Date.UTC(2026, 9, 1), finL = Date.UTC(2026, 10, 30);
+    const diasL = Math.round((finL - iniL) / 86400000) + 1;
+    for (let d = 0; d < diasL; d++) {
+      const fecha = new Date(iniL + d * 86400000);
+      const dow = fecha.getUTCDay();
+      if (dow === 0) continue; // domingo no se atiende
+      const fechaTxt = fecha.toISOString().slice(0, 10);
+      for (const a of asesores) {
+        if (a[3] > fechaTxt) continue;
+        if (az() < 0.08) continue; // día libre o ausencia
+        const n = dow === 6 ? entero(4, 8) : entero(9, 15);
+        for (let k = 0; k < n; k++) {
+          const h = a[4] === "mañana" ? entero(7, 13) : entero(13, 20);
+          const fh = fechaTxt + " " + String(h).padStart(2, "0") + ":" + String(entero(0, 59)).padStart(2, "0");
+          const motivo = a[2] === 3 ? elegir(["cambio de plan", "información", "información", "cancelación"]) : (a[2] === 4 ? elegir(["factura", "factura", "información"]) : elegir(motivos));
+          const mesesAntig = (Date.parse(fechaTxt) - Date.parse(a[3])) / (30 * 86400000);
+          const novato = mesesAntig < 3 ? 0.08 : (mesesAntig < 8 ? 0.03 : 0);
+          const dificil = motivo === "falla técnica" || motivo === "cancelación" ? 0.06 : 0;
+          const piloto = a[5] === 1 && fechaTxt >= "2026-11-01" ? -0.045 : 0;
+          const pErr = Math.max(0.01, 0.07 + novato + dificil + piloto + entre(-0.02, 0.02));
+          const error = az() < pErr ? 1 : 0;
+          const transf = az() < (motivo === "falla técnica" ? 0.22 : 0.07) ? 1 : 0;
+          const resuelta = transf ? 0 : (az() < (error ? 0.45 : 0.82) ? 1 : 0);
+          const dur = Math.round(entre(120, 420) + (motivo === "falla técnica" ? entre(60, 300) : 0) + (novato ? entre(30, 120) : 0) - (piloto ? 25 : 0));
+          const csat = az() < 0.6 ? null : Math.max(1, Math.min(5, Math.round((resuelta ? 4.4 : 2.9) - (error ? 0.8 : 0) + entre(-1, 1))));
+          llamadas.push([0, a[0], fh, dur, motivo, resuelta, error, transf, csat]);
+        }
+      }
+    }
+    llamadas.sort((x, y) => (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : x[1] - y[1]));
+    llamadas.forEach((l, i) => { l[0] = i + 1; });
+    ins("llamadas", llamadas);
+
     return sql.join("\n");
   }
 
   const TABLAS = {
     agua: ["departamentos", "municipios", "acueductos", "muestras"],
-    domicilios: ["zonas", "repartidores", "comercios", "pedidos"]
+    domicilios: ["zonas", "repartidores", "comercios", "pedidos"],
+    contacto: ["campanas", "asesores", "llamadas"]
   };
 
   const api = { construirSQL: construirSQL, TABLAS: TABLAS };

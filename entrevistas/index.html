@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preparación de entrevistas: analista de datos e IA</title>
+  <meta name="description" content="Preparación para entrevistas de analista de datos e IA en contact center: SQL, Python, BigQuery, SAS, pilotos, IA generativa, preguntas tipo e inglés.">
+  <link rel="stylesheet" href="../estilos.css">
+  <style>
+    .indice a { display: inline-block; margin: 2px 10px 2px 0; }
+    table.tabla { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    table.tabla th, table.tabla td { border: 1px solid var(--borde); padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.tabla th { background: var(--panel-2); }
+    pre { background: var(--codigo); border: 1px solid var(--borde); border-radius: 8px; padding: 10px; overflow: auto; font-size: 0.88rem; }
+    .caso { border: 1px solid var(--borde); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .opciones label { display: block; margin: 5px 0; }
+    .pregunta textarea { width: 100%; min-height: 110px; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--borde); background: var(--codigo); color: var(--texto); }
+    .pregunta h4 { margin: 0 0 4px; }
+    .dia { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--borde); padding: 8px 0; }
+    .dia:first-child { border-top: 0; }
+    .dia input { margin-top: 5px; transform: scale(1.2); }
+    .dia.hecho { opacity: 0.65; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>🎯 Preparación de entrevistas</h1>
+      <nav>
+        <a href="../">Inicio</a>
+        <a href="../sql/aprender.html">Aprender SQL</a>
+        <a href="../sql/#nivel-7">SQL de contact center</a>
+        <a href="../cursos.html">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Para qué es esta página</h2>
+      <p>Te prepara para entrevistas de <b>analista de datos e IA en un contact center</b>: cargos que analizan llamadas, buscan por qué se equivocan los asesores y montan pilotos con IA generativa. Al final hay una guía corta para entrevistas de <b>mesa de ayuda</b>.</p>
+      <p class="indice pequeno">
+        <a href="#plan">1. Plan de 7 días</a>
+        <a href="#sql">2. SQL</a>
+        <a href="#python">3. Python</a>
+        <a href="#gcp">4. Google Cloud</a>
+        <a href="#sas">5. SAS</a>
+        <a href="#pilotos">6. Pilotos y estadística</a>
+        <a href="#ia">7. IA generativa</a>
+        <a href="#preguntas">8. Preguntas tipo</a>
+        <a href="#ingles">9. Inglés</a>
+        <a href="#mesa">10. Mesa de ayuda</a>
+        <a href="#dia">11. El día de la entrevista</a>
+      </p>
+      <p class="pequeno">En cada sección, el botón <b>🤖 Pedir retroalimentación</b> copia tu respuesta con el contexto para que la pegues en tu canal Tutor de Claude Duet.</p>
+    </section>
+
+    <section class="tarjeta" id="plan">
+      <h2>1. Plan de 7 días (de 60 a 90 minutos al día)</h2>
+      <div id="plan7"></div>
+    </section>
+
+    <section class="tarjeta" id="sql">
+      <h2>2. SQL de entrevista</h2>
+      <p>En el sitio de SQL agregué el <b>nivel 7: Entrevista de contact center</b>, con una base de llamadas, asesores y campañas. Son 8 retos con las preguntas que más se repiten: tasa de error por asesor, FCR, AHT, CSAT, motivos con más errores, novatos contra antiguos, tendencia semanal y si un piloto de IA funcionó.</p>
+      <p><a class="boton principal" href="../sql/#nivel-7">🏋️ Practicar el nivel 7</a> <a class="boton" href="../sql/aprender.html#l10">Repasar funciones de ventana</a></p>
+      <h3>Glosario que debes manejar</h3>
+      <table class="tabla">
+        <tr><th>Sigla</th><th>Qué es</th><th>Cómo se calcula</th></tr>
+        <tr><td><b>AHT</b></td><td>Tiempo promedio de atención</td><td>(conversación + espera + trabajo después de la llamada) ÷ llamadas</td></tr>
+        <tr><td><b>FCR</b></td><td>Resolución en el primer contacto</td><td>casos resueltos sin volver a llamar ÷ casos</td></tr>
+        <tr><td><b>CSAT</b></td><td>Satisfacción del cliente</td><td>promedio de la encuesta, o % de respuestas 4 y 5</td></tr>
+        <tr><td><b>NPS</b></td><td>Probabilidad de recomendar</td><td>% promotores (9 y 10) − % detractores (0 a 6)</td></tr>
+        <tr><td><b>Nivel de servicio</b></td><td>Rapidez para contestar</td><td>% de llamadas contestadas antes de X segundos (por ejemplo, 80/20)</td></tr>
+        <tr><td><b>Abandono</b></td><td>Clientes que cuelgan antes de ser atendidos</td><td>llamadas abandonadas ÷ llamadas entrantes</td></tr>
+        <tr><td><b>Calidad (QA)</b></td><td>Cumplimiento del guion y del proceso</td><td>puntaje de monitoreo o tasa de error de proceso</td></tr>
+      </table>
+      <h3>Cómo resolver SQL en vivo</h3>
+      <ol>
+        <li>Repite la pregunta con tus palabras y di qué forma tendrá el resultado: "una fila por asesor, con su tasa de error".</li>
+        <li>Pregunta lo que no esté claro: ¿cuentan las llamadas transferidas? ¿qué hago con los NULL?</li>
+        <li>Escribe por pasos con CTE y explica cada paso en voz alta.</li>
+        <li>Revisa casos raros: división entera, NULL, empates, grupos vacíos.</li>
+        <li>Si no recuerdas una función exacta, dilo y escribe la idea: cuenta más tu razonamiento que la sintaxis.</li>
+      </ol>
+    </section>
+
+    <section class="tarjeta" id="python">
+      <h2>3. Python en Colab: pandas, prueba de hipótesis y un modelo</h2>
+      <p>Un cuaderno con 6 ejercicios sobre datos inventados de llamadas: explorar, agrupar, unir tablas, medir un piloto con diferencia en diferencias, prueba chi-cuadrado y regresión logística. Cada ejercicio trae su solución escondida.</p>
+      <p><a class="boton principal" href="https://colab.research.google.com/github/JuanCRoMo/practica-datos/blob/main/entrevistas/practica_python_contact_center.ipynb" rel="noopener">🐍 Abrir el cuaderno en Colab</a></p>
+      <p class="pequeno">Para guardar tus respuestas, en Colab usa <b>Archivo → Guardar una copia en Drive</b>.</p>
+    </section>
+
+    <section class="tarjeta" id="gcp">
+      <h2>4. Google Cloud: BigQuery y Vertex AI</h2>
+      <p><b>BigQuery</b> es la base de datos de análisis de Google Cloud. Usa SQL casi igual al que practicas aquí, pero corre sobre tablas enormes y <b>cobra por los datos que lee</b>, no por el tiempo.</p>
+      <p><b>Vertex AI</b> es la plataforma de Google Cloud para entrenar, desplegar y usar modelos de IA, incluidos los modelos Gemini. En una entrevista basta con saber eso y para qué lo usarías: por ejemplo, conectar un modelo a los datos de BigQuery para resumir llamadas.</p>
+      <h3>Practica gratis con el sandbox de BigQuery</h3>
+      <ul>
+        <li>No pide tarjeta de crédito. Da 10 GiB de almacenamiento (de por vida) y 1 TiB de consultas al mes.</li>
+        <li>Las tablas que crees se borran solas a los 60 días.</li>
+        <li>Úsalo con tu Gmail personal: con cuentas de una universidad, Google pide elegir una organización y puede no dejarte.</li>
+        <li>Se activa en la consola de Google Cloud, en <b>BigQuery Studio</b>: eliges país, aceptas los términos y creas un proyecto. Aceptar los términos es paso tuyo.</li>
+      </ul>
+      <p class="pequeno">Fuente: <a href="https://docs.cloud.google.com/bigquery/docs/sandbox" rel="noopener">documentación del sandbox de BigQuery</a> (revisada en diciembre de 2026). El curso <a href="https://www.kaggle.com/learn/intro-to-sql" rel="noopener">Intro to SQL de Kaggle</a> también usa BigQuery y da certificado gratis.</p>
+      <h3>Lo que cambia entre SQLite (este sitio) y BigQuery</h3>
+      <table class="tabla">
+        <tr><th>Para</th><th>SQLite</th><th>BigQuery</th></tr>
+        <tr><td>Nombrar una tabla</td><td><code>llamadas</code></td><td><code>`proyecto.dataset.llamadas`</code> (con comillas invertidas)</td></tr>
+        <tr><td>Mes de una fecha</td><td><code>strftime('%Y-%m', f)</code></td><td><code>FORMAT_DATE('%Y-%m', f)</code> o <code>DATE_TRUNC(f, MONTH)</code></td></tr>
+        <tr><td>Diferencia en días</td><td><code>julianday(b) - julianday(a)</code></td><td><code>DATE_DIFF(b, a, DAY)</code></td></tr>
+        <tr><td>Dividir sin error si el divisor es 0</td><td><code>x * 1.0 / NULLIF(y, 0)</code></td><td><code>SAFE_DIVIDE(x, y)</code></td></tr>
+        <tr><td>Filtrar por una función de ventana</td><td>CTE y <code>WHERE rn = 1</code></td><td>Igual, o directo con <code>QUALIFY rn = 1</code></td></tr>
+        <tr><td>Ahorrar costo</td><td>No aplica</td><td>Evita <code>SELECT *</code>: BigQuery cobra por las columnas que lee</td></tr>
+      </table>
+      <h3>Ejemplo en BigQuery</h3>
+      <pre>-- Llamada más reciente de cada asesor, sin CTE, usando QUALIFY
+SELECT asesor_id, fecha_hora, motivo
+FROM `mi-proyecto.contact_center.llamadas`
+WHERE TRUE
+QUALIFY ROW_NUMBER() OVER (PARTITION BY asesor_id ORDER BY fecha_hora DESC) = 1;</pre>
+      <div id="quizGcp"></div>
+    </section>
+
+    <section class="tarjeta" id="sas">
+      <h2>5. SAS: lo mínimo para no quedarte en blanco</h2>
+      <p><b>SAS</b> es un software de análisis estadístico muy usado en bancos, aseguradoras y empresas grandes. Si no lo has usado, dilo con honestidad y muestra que entiendes la lógica: casi todo lo que haces en SQL o pandas tiene su equivalente.</p>
+      <p>SAS ofrece <a href="https://www.sas.com/en_us/software/viya-for-learners.html" rel="noopener">SAS Viya for Learners</a>, gratis para estudiantes y docentes. Si te piden SAS en serio, es la forma de probarlo.</p>
+      <table class="tabla">
+        <tr><th>Tarea</th><th>SQL</th><th>pandas</th><th>SAS</th></tr>
+        <tr><td>Crear o transformar una tabla</td><td><code>CREATE TABLE ... AS SELECT</code></td><td><code>df.assign(...)</code></td><td><code>DATA</code> step</td></tr>
+        <tr><td>Consultas</td><td><code>SELECT</code></td><td><code>df.query()</code></td><td><code>PROC SQL</code> (SQL casi igual)</td></tr>
+        <tr><td>Promedios por grupo</td><td><code>GROUP BY</code></td><td><code>groupby().mean()</code></td><td><code>PROC MEANS</code> con <code>CLASS</code></td></tr>
+        <tr><td>Conteos y tablas cruzadas</td><td><code>COUNT(*)</code></td><td><code>value_counts()</code>, <code>crosstab()</code></td><td><code>PROC FREQ</code></td></tr>
+        <tr><td>Ordenar</td><td><code>ORDER BY</code></td><td><code>sort_values()</code></td><td><code>PROC SORT</code></td></tr>
+        <tr><td>Regresión logística</td><td>No aplica</td><td><code>LogisticRegression</code></td><td><code>PROC LOGISTIC</code></td></tr>
+      </table>
+      <pre>/* Tasa de error por asesor en SAS */
+PROC SQL;
+  SELECT asesor_id,
+         COUNT(*) AS llamadas,
+         MEAN(error_proceso) * 100 AS tasa_error FORMAT=5.1
+  FROM llamadas
+  GROUP BY asesor_id
+  ORDER BY tasa_error DESC;
+QUIT;
+
+/* Lo mismo con un procedimiento */
+PROC MEANS DATA=llamadas MEAN N;
+  CLASS asesor_id;
+  VAR error_proceso;
+RUN;</pre>
+      <div class="caso"><b>Si te preguntan por SAS:</b> "No lo he usado en un trabajo. Uso SQL, Python y R para lo mismo: limpiar, agrupar y modelar. Sé que en SAS eso se hace con el DATA step, PROC SQL, PROC MEANS y PROC FREQ, y puedo aprenderlo rápido; ya revisé la versión gratuita para estudiantes."</div>
+    </section>
+
+    <section class="tarjeta" id="pilotos">
+      <h2>6. Pilotos y estadística: cómo saber si algo funcionó</h2>
+      <p>Un cargo que "monta pruebas y pilotos con operaciones" te va a preguntar cómo medirías el resultado. La respuesta tiene cinco partes:</p>
+      <ol>
+        <li><b>Un indicador claro</b>, definido antes de empezar: tasa de error, AHT, FCR o CSAT.</li>
+        <li><b>Una línea base</b>: cómo estaba el indicador antes del piloto.</li>
+        <li><b>Un grupo de control</b> parecido al grupo piloto, que no recibe el cambio. Ideal: repartir asesores al azar.</li>
+        <li><b>Diferencia en diferencias</b>: (después − antes en el piloto) − (después − antes en el control). Así descuentas lo que cambió para todos, como la temporada.</li>
+        <li><b>Tamaño y significancia</b>: con pocas llamadas, una diferencia puede ser azar. Una prueba de hipótesis (chi-cuadrado para proporciones, t de Student para promedios) dice qué tan probable es que la diferencia sea azar.</li>
+      </ol>
+      <p><b>Trampas comunes:</b> elegir a los mejores asesores para el piloto (sesgo de selección); que el grupo mejore solo porque se siente observado (efecto Hawthorne); medir muy poco tiempo; mirar muchos indicadores hasta que alguno salga bien.</p>
+      <div id="quizPilotos"></div>
+    </section>
+
+    <section class="tarjeta" id="ia">
+      <h2>7. IA generativa en un contact center</h2>
+      <h3>Usos que puedes proponer</h3>
+      <ul>
+        <li><b>Asistente para el asesor:</b> mientras habla, le sugiere la respuesta según el guion y le avisa si le falta un dato obligatorio.</li>
+        <li><b>Resumen automático</b> de cada llamada, para no escribirlo a mano y bajar el tiempo después de la llamada.</li>
+        <li><b>Calidad del 100 % de las llamadas:</b> el modelo revisa todas las transcripciones con la lista de chequeo de calidad, no solo una muestra.</li>
+        <li><b>Tipificación automática:</b> clasifica el motivo de la llamada, que los asesores suelen marcar mal.</li>
+        <li><b>Base de conocimiento con RAG:</b> el asesor pregunta y el modelo responde citando los procedimientos internos.</li>
+      </ul>
+      <p><b>RAG en una frase:</b> antes de responder, el sistema busca los documentos relevantes (procedimientos, tarifas) y se los da al modelo, para que conteste con esa información y no invente.</p>
+      <h3>Cómo evaluarías una solución de IA</h3>
+      <ul>
+        <li>Revisar una muestra de respuestas con personas expertas: ¿son correctas, completas y siguen el guion?</li>
+        <li>Medir alucinaciones: respuestas con datos que no están en los documentos.</li>
+        <li>Medir el efecto en el negocio con un piloto y grupo de control (sección 6).</li>
+        <li>Revisar riesgos: datos personales (en Colombia, la Ley 1581 de 2012 de protección de datos), sesgos y qué pasa cuando el modelo falla.</li>
+      </ul>
+      <div id="quizIa"></div>
+    </section>
+
+    <section class="tarjeta" id="preguntas">
+      <h2>8. Preguntas tipo: escribe y practica tus respuestas</h2>
+      <p>Usa el método <b>STAR</b> en las de experiencia: <b>S</b>ituación, <b>T</b>area, <b>A</b>cción (lo que hiciste tú) y <b>R</b>esultado (con un número si puedes). Escribe tu respuesta, léela en voz alta en menos de 2 minutos y pide retroalimentación. Tus respuestas se guardan solo en este navegador.</p>
+      <div id="listaPreguntas"></div>
+    </section>
+
+    <section class="tarjeta" id="ingles">
+      <h2>9. Preguntas en inglés</h2>
+      <p>Muchas empresas hacen 2 o 3 preguntas en inglés para comprobar el nivel. Prepara respuestas cortas, de 4 a 6 frases.</p>
+      <div id="listaIngles"></div>
+      <h3>Frases útiles</h3>
+      <ul>
+        <li>"I cleaned and merged data from three public sources…" (Limpié y uní datos de tres fuentes…)</li>
+        <li>"The main insight was that…" (El hallazgo principal fue que…)</li>
+        <li>"I would measure it with a control group." (Lo mediría con un grupo de control.)</li>
+        <li>"Could you repeat the question, please?" (¿Puede repetir la pregunta, por favor?)</li>
+        <li>"Let me think about it for a second." (Déjeme pensarlo un segundo.)</li>
+      </ul>
+    </section>
+
+    <section class="tarjeta" id="mesa">
+      <h2>10. Guía corta: entrevista de mesa de ayuda (nivel 1)</h2>
+      <ul>
+        <li><b>Incidente o solicitud:</b> un incidente es algo que dejó de funcionar (no hay internet); una solicitud es algo nuevo que se pide (instalar un programa).</li>
+        <li><b>Prioridad = impacto × urgencia:</b> un correo caído para toda el área va antes que la impresora de una persona.</li>
+        <li><b>SLA:</b> el tiempo acordado para responder y resolver según la prioridad.</li>
+        <li><b>Escalar:</b> si no lo resuelves en el nivel 1 dentro del tiempo, lo pasas al nivel 2 con todo documentado en el ticket.</li>
+        <li><b>Método para cualquier falla:</b> escuchar, reproducir el problema, revisar lo simple primero (cables, reinicio, credenciales), aislar la causa, resolver o escalar, documentar y confirmar con el usuario.</li>
+      </ul>
+      <div id="listaMesa"></div>
+    </section>
+
+    <section class="tarjeta" id="dia">
+      <h2>11. El día de la entrevista</h2>
+      <ul class="lista-check">
+        <li>✅ Prueba cámara, micrófono y conexión 15 minutos antes. Ten el celular con datos por si falla el internet.</li>
+        <li>✅ Ten a mano la oferta, tu hoja de vida y tus 3 historias STAR.</li>
+        <li>✅ Si preguntan por salario, parte del rango publicado en la oferta.</li>
+        <li>✅ Si no cumples un requisito (semestre, una herramienta), dilo antes de que te pillen y explica cómo lo compensas.</li>
+        <li>✅ Cierra con 2 preguntas tuyas:
+          <ul>
+            <li>"¿Qué indicador quieren mejorar primero con este cargo?"</li>
+            <li>"¿Cómo es un piloto típico: cuánto dura y quién decide si se amplía?"</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie pequeno">Los datos de los ejercicios son inventados. Tus respuestas se guardan solo en este navegador.</footer>
+  <script src="../tutor.js"></script>
+  <script src="entrevistas.js"></script>
+</body>
+</html>

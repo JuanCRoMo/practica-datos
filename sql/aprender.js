@@ -16,7 +16,7 @@
     db = new SQL.Database();
     db.run(window.PracticaDatos.construirSQL());
     const t = window.PracticaDatos.TABLAS;
-    esquema = t.agua.concat(t.domicilios).map((n) => n + "(" + db.exec("PRAGMA table_info(" + n + ")")[0].values.map((c) => c[1]).join(", ") + ")").join("\n");
+    esquema = t.agua.concat(t.domicilios, t.contacto).map((n) => n + "(" + db.exec("PRAGMA table_info(" + n + ")")[0].values.map((c) => c[1]).join(", ") + ")").join("\n");
     $("cargando").classList.add("oculto");
     const desdeHash = location.hash.replace("#", "");
     abrir(LECCIONES.find((l) => l.id === desdeHash) ? desdeHash : (LECCIONES.find((l) => l.id === estado.actual) ? estado.actual : LECCIONES[0].id));
@@ -128,7 +128,7 @@
     const ant = LECCIONES[idx - 1], sig = LECCIONES[idx + 1];
     nav.innerHTML = (ant ? "<button class='boton' type='button' data-ir='" + ant.id + "'>← " + escapar(ant.titulo) + "</button>" : "<span></span>") +
       (l.practicar ? "<a class='boton' href='./#nivel-" + l.practicar + "'>🏋️ Practicar ejercicios del nivel " + l.practicar + "</a>" : "") +
-      (sig ? "<button class='boton principal' type='button' data-ir='" + sig.id + "'>Siguiente: " + escapar(sig.titulo) + " →</button>" : "<a class='boton principal' href='./'>Ir a los 29 ejercicios →</a>");
+      (sig ? "<button class='boton principal' type='button' data-ir='" + sig.id + "'>Siguiente: " + escapar(sig.titulo) + " →</button>" : "<a class='boton principal' href='./'>Ir a los 37 ejercicios →</a>");
     nav.querySelectorAll("[data-ir]").forEach((x) => x.addEventListener("click", () => { abrir(x.getAttribute("data-ir")); window.scrollTo({ top: 0, behavior: "smooth" }); }));
     art.appendChild(nav);
     pintarLista();

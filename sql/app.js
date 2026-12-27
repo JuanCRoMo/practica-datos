@@ -225,7 +225,7 @@
   let ultimoMensaje = "";
   $("btnTutor").addEventListener("click", () => {
     const t = window.PracticaDatos.TABLAS;
-    const esquema = db ? t.agua.concat(t.domicilios).map((n) => n + "(" + db.exec("PRAGMA table_info(" + n + ")")[0].values.map((c) => c[1]).join(", ") + ")").join("\n") : "";
+    const esquema = db ? t.agua.concat(t.domicilios, t.contacto).map((n) => n + "(" + db.exec("PRAGMA table_info(" + n + ")")[0].values.map((c) => c[1]).join(", ") + ")").join("\n") : "";
     ultimoMensaje = $("mensaje").textContent.trim();
     window.PracticaTutor.preguntar({
       materia: "SQL",
@@ -261,7 +261,7 @@
   // ---------- esquema ----------
   function pintarEsquema() {
     const cont = $("esquema");
-    const grupos = [["💧 Calidad del agua", window.PracticaDatos.TABLAS.agua], ["🚲 Domicilios en Medellín", window.PracticaDatos.TABLAS.domicilios]];
+    const grupos = [["💧 Calidad del agua", window.PracticaDatos.TABLAS.agua], ["🚲 Domicilios en Medellín", window.PracticaDatos.TABLAS.domicilios], ["🎧 Contact center", window.PracticaDatos.TABLAS.contacto]];
     cont.innerHTML = "";
     for (const [nombre, tablas] of grupos) {
       const div = document.createElement("div");

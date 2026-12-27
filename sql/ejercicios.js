@@ -8,7 +8,8 @@
     { id: 3, nombre: "Agrupar y clasificar", descripcion: "GROUP BY, HAVING, CASE y porcentajes." },
     { id: 4, nombre: "Subconsultas y CTE", descripcion: "WITH, subconsultas, EXISTS y NOT EXISTS." },
     { id: 5, nombre: "Funciones de ventana", descripcion: "ROW_NUMBER, RANK, LAG, sumas acumuladas, promedios móviles y NTILE." },
-    { id: 6, nombre: "Retos tipo entrevista", descripcion: "CTE recursivos, rachas, pivotes y medianas." }
+    { id: 6, nombre: "Retos tipo entrevista", descripcion: "CTE recursivos, rachas, pivotes y medianas." },
+    { id: 7, nombre: "Entrevista: contact center", descripcion: "Indicadores de un contact center: tasa de error, FCR, AHT, CSAT y si un piloto de IA funcionó." }
   ];
 
   const E = [
@@ -253,6 +254,72 @@
       concepto: "Numera con ROW_NUMBER y cuenta con COUNT(*) OVER (PARTITION BY ...). Las filas del centro son las que cumplen <code>rn IN ((n + 1) / 2, (n + 2) / 2)</code> con división entera.",
       pistas: ["CTE: <code>ROW_NUMBER() OVER (PARTITION BY vehiculo ORDER BY minutos_entrega) AS rn, COUNT(*) OVER (PARTITION BY vehiculo) AS n</code>.", "Afuera: <code>AVG(minutos_entrega)</code> de las filas con <code>rn IN ((n + 1) / 2, (n + 2) / 2)</code>, agrupado por vehículo."],
       solucion: "WITH numerados AS (\n  SELECT r.vehiculo, p.minutos_entrega,\n         ROW_NUMBER() OVER (PARTITION BY r.vehiculo ORDER BY p.minutos_entrega) AS rn,\n         COUNT(*) OVER (PARTITION BY r.vehiculo) AS n\n  FROM pedidos p\n  JOIN repartidores r ON r.id = p.repartidor_id\n  WHERE p.estado = 'entregado'\n)\nSELECT vehiculo, ROUND(AVG(minutos_entrega), 1) AS mediana\nFROM numerados\nWHERE rn IN ((n + 1) / 2, (n + 2) / 2)\nGROUP BY vehiculo\nORDER BY vehiculo;",
+      orden: true
+    },
+
+    // ---------------- NIVEL 7: CONTACT CENTER ----------------
+    {
+      id: "n7-01", nivel: 7, base: "contacto", titulo: "Tasa de error por asesor",
+      enunciado: "Calidad revisa cada llamada y marca <code>error_proceso = 1</code> si el asesor se equivocó. Para cada asesor muestra <code>asesor</code> (nombre), <code>llamadas</code>, <code>errores</code> y <code>tasa_error</code> en porcentaje con 1 decimal. Ordena de mayor a menor tasa y, si empatan, por nombre.",
+      concepto: "La pregunta más típica de una entrevista de analítica en contact center. Como error_proceso vale 0 o 1, <code>AVG(error_proceso)</code> ya es la proporción de errores, y <code>SUM</code> es el número de errores.",
+      pistas: ["Une <code>llamadas</code> con <code>asesores</code> y agrupa por asesor.", "<code>ROUND(100.0 * AVG(l.error_proceso), 1)</code> o <code>ROUND(100.0 * SUM(l.error_proceso) / COUNT(*), 1)</code>."],
+      solucion: "SELECT a.nombre AS asesor,\n       COUNT(*) AS llamadas,\n       SUM(l.error_proceso) AS errores,\n       ROUND(100.0 * SUM(l.error_proceso) / COUNT(*), 1) AS tasa_error\nFROM llamadas l\nJOIN asesores a ON a.id = l.asesor_id\nGROUP BY a.id, a.nombre\nORDER BY 100.0 * SUM(l.error_proceso) / COUNT(*) DESC, a.nombre;",
+      orden: true
+    },
+    {
+      id: "n7-02", nivel: 7, base: "contacto", titulo: "FCR y AHT por campaña",
+      enunciado: "Dos indicadores clásicos: <b>FCR</b> (resolución en el primer contacto, % de llamadas con <code>resuelta_primer_contacto = 1</code>) y <b>AHT</b> (tiempo promedio de atención, en minutos). Por campaña muestra <code>campana</code>, <code>llamadas</code>, <code>fcr</code> (% con 1 decimal) y <code>aht_min</code> (minutos con 1 decimal). Ordena por nombre de campaña.",
+      concepto: "En entrevistas suelen preguntar qué significan FCR, AHT y CSAT. FCR alto y AHT bajo es lo ideal, pero bajar el AHT a la fuerza suele bajar el FCR: es un equilibrio.",
+      pistas: ["Necesitas llamadas → asesores → campanas.", "AHT en minutos: <code>ROUND(AVG(duracion_seg) / 60.0, 1)</code>."],
+      solucion: "SELECT c.nombre AS campana,\n       COUNT(*) AS llamadas,\n       ROUND(100.0 * AVG(l.resuelta_primer_contacto), 1) AS fcr,\n       ROUND(AVG(l.duracion_seg) / 60.0, 1) AS aht_min\nFROM llamadas l\nJOIN asesores a ON a.id = l.asesor_id\nJOIN campanas c ON c.id = a.campana_id\nGROUP BY c.id, c.nombre\nORDER BY c.nombre;",
+      orden: true
+    },
+    {
+      id: "n7-03", nivel: 7, base: "contacto", titulo: "Mejor CSAT de cada campaña",
+      enunciado: "En cada campaña, encuentra los 2 asesores con mejor satisfacción promedio (<code>csat</code>), contando solo asesores con al menos 100 encuestas respondidas. Columnas: <code>campana</code>, <code>asesor</code>, <code>csat_promedio</code> (2 decimales), <code>encuestas</code> y <code>puesto</code>. Calcula el puesto con el promedio sin redondear y ordena por campaña y puesto.",
+      concepto: "Las encuestas no siempre se responden: <code>csat</code> tiene NULL. <code>COUNT(csat)</code> cuenta solo las respondidas y <code>AVG(csat)</code> ignora los NULL. Exigir un mínimo de respuestas evita premiar a alguien con 3 encuestas buenas.",
+      pistas: ["CTE 1: por asesor, <code>AVG(l.csat)</code> y <code>COUNT(l.csat)</code>, con <code>HAVING COUNT(l.csat) &gt;= 100</code>.", "CTE 2: <code>RANK() OVER (PARTITION BY campana ORDER BY promedio DESC)</code>. Afuera, <code>puesto &lt;= 2</code>."],
+      solucion: "WITH prom AS (\n  SELECT c.nombre AS campana, a.nombre AS asesor, AVG(l.csat) AS promedio, COUNT(l.csat) AS encuestas\n  FROM llamadas l\n  JOIN asesores a ON a.id = l.asesor_id\n  JOIN campanas c ON c.id = a.campana_id\n  GROUP BY a.id, c.nombre, a.nombre\n  HAVING COUNT(l.csat) >= 100\n),\nranking AS (\n  SELECT campana, asesor, promedio, encuestas,\n         RANK() OVER (PARTITION BY campana ORDER BY promedio DESC) AS puesto\n  FROM prom\n)\nSELECT campana, asesor, ROUND(promedio, 2) AS csat_promedio, encuestas, puesto\nFROM ranking\nWHERE puesto <= 2\nORDER BY campana, puesto;",
+      orden: true
+    },
+    {
+      id: "n7-04", nivel: 7, base: "contacto", titulo: "¿Qué motivos causan más errores?",
+      enunciado: "Para cada <code>motivo</code> de llamada muestra <code>llamadas</code>, <code>tasa_error</code> (% con 1 decimal) y <code>diferencia_pp</code>: cuántos puntos porcentuales está por encima o por debajo de la tasa general de todas las llamadas (1 decimal, calculada con las tasas sin redondear). Ordena por tasa de error de mayor a menor.",
+      concepto: "\"Puntos porcentuales\" (pp) es la resta de dos porcentajes: de 7 % a 14 % hay 7 pp de diferencia, aunque la tasa se duplicó (+100 %). En entrevistas suma mucho usar la palabra correcta.",
+      pistas: ["La tasa general sale de una subconsulta escalar: <code>(SELECT 100.0 * AVG(error_proceso) FROM llamadas)</code>.", "<code>ROUND(100.0 * AVG(error_proceso) - (SELECT ...), 1)</code>"],
+      solucion: "SELECT motivo,\n       COUNT(*) AS llamadas,\n       ROUND(100.0 * AVG(error_proceso), 1) AS tasa_error,\n       ROUND(100.0 * AVG(error_proceso) - (SELECT 100.0 * AVG(error_proceso) FROM llamadas), 1) AS diferencia_pp\nFROM llamadas\nGROUP BY motivo\nORDER BY AVG(error_proceso) DESC;",
+      orden: true
+    },
+    {
+      id: "n7-05", nivel: 7, base: "contacto", titulo: "¿Funcionó el piloto de IA?",
+      enunciado: "Desde el 1 de noviembre de 2026 algunos asesores (<code>en_piloto = 1</code>) usan un asistente de IA. Compara la tasa de error de cada grupo antes (octubre) y después (noviembre). Columnas: <code>grupo</code> ('piloto' o 'control'), <code>tasa_octubre</code>, <code>tasa_noviembre</code> (% con 2 decimales) y <code>cambio_pp</code> (noviembre − octubre, 2 decimales, con las tasas sin redondear). Ordena por grupo.",
+      concepto: "Si solo miras al grupo piloto, no sabes si bajó por la IA o porque noviembre fue más fácil. Por eso se compara con un <b>grupo de control</b>. La diferencia entre los dos cambios (cambio del piloto − cambio del control) se llama <b>diferencia en diferencias</b>. Es justo lo que pide un cargo que monta pilotos.",
+      pistas: ["Pivote con CASE: <code>AVG(CASE WHEN fecha_hora LIKE '2026-10%' THEN error_proceso END)</code>.", "El grupo: <code>CASE WHEN a.en_piloto = 1 THEN 'piloto' ELSE 'control' END</code>."],
+      solucion: "SELECT CASE WHEN a.en_piloto = 1 THEN 'piloto' ELSE 'control' END AS grupo,\n       ROUND(100.0 * AVG(CASE WHEN l.fecha_hora LIKE '2026-10%' THEN l.error_proceso END), 2) AS tasa_octubre,\n       ROUND(100.0 * AVG(CASE WHEN l.fecha_hora LIKE '2026-11%' THEN l.error_proceso END), 2) AS tasa_noviembre,\n       ROUND(100.0 * (AVG(CASE WHEN l.fecha_hora LIKE '2026-11%' THEN l.error_proceso END)\n                    - AVG(CASE WHEN l.fecha_hora LIKE '2026-10%' THEN l.error_proceso END)), 2) AS cambio_pp\nFROM llamadas l\nJOIN asesores a ON a.id = l.asesor_id\nGROUP BY grupo\nORDER BY grupo;",
+      orden: true
+    },
+    {
+      id: "n7-06", nivel: 7, base: "contacto", titulo: "Novatos contra antiguos",
+      enunciado: "Calcula la antigüedad del asesor <b>el día de cada llamada</b> en meses de 30 días: (julianday de la fecha de la llamada − julianday de <code>fecha_ingreso</code>) / 30. Clasifica en 'menos de 3 meses', '3 a 8 meses' y 'más de 8 meses' (menos de 3, menos de 8, el resto) y muestra por segmento <code>antiguedad</code>, <code>llamadas</code> y <code>tasa_error</code> (% con 1 decimal).",
+      concepto: "La antigüedad cambia con el tiempo, así que se calcula en la fecha de cada evento, no hoy. Esto sostiene una recomendación concreta: reforzar la formación o el acompañamiento de los primeros meses.",
+      pistas: ["<code>(julianday(date(l.fecha_hora)) - julianday(a.fecha_ingreso)) / 30</code>", "Mete ese cálculo en un CASE y agrupa por el resultado."],
+      solucion: "SELECT CASE\n         WHEN (julianday(date(l.fecha_hora)) - julianday(a.fecha_ingreso)) / 30 < 3 THEN 'menos de 3 meses'\n         WHEN (julianday(date(l.fecha_hora)) - julianday(a.fecha_ingreso)) / 30 < 8 THEN '3 a 8 meses'\n         ELSE 'más de 8 meses'\n       END AS antiguedad,\n       COUNT(*) AS llamadas,\n       ROUND(100.0 * AVG(l.error_proceso), 1) AS tasa_error\nFROM llamadas l\nJOIN asesores a ON a.id = l.asesor_id\nGROUP BY antiguedad;",
+      orden: false
+    },
+    {
+      id: "n7-07", nivel: 7, base: "contacto", titulo: "Tendencia semanal con LAG",
+      enunciado: "Agrupa las llamadas por semana con <code>strftime('%Y-%W', fecha_hora)</code>. Muestra <code>semana</code>, <code>llamadas</code>, <code>tasa_error</code> (% con 2 decimales) y <code>cambio_pp</code> contra la semana anterior (2 decimales, con tasas sin redondear; NULL en la primera). Ordena por semana.",
+      concepto: "Un tablero de operación casi siempre muestra el indicador de la semana y cuánto cambió contra la anterior. LAG sobre un resultado agrupado lo resuelve en una consulta.",
+      pistas: ["CTE: <code>strftime('%Y-%W', fecha_hora) AS semana, COUNT(*), AVG(error_proceso)</code> agrupado por semana.", "<code>ROUND(100.0 * (tasa - LAG(tasa) OVER (ORDER BY semana)), 2)</code>"],
+      solucion: "WITH semanal AS (\n  SELECT strftime('%Y-%W', fecha_hora) AS semana,\n         COUNT(*) AS llamadas,\n         AVG(error_proceso) AS tasa\n  FROM llamadas\n  GROUP BY semana\n)\nSELECT semana, llamadas,\n       ROUND(100.0 * tasa, 2) AS tasa_error,\n       ROUND(100.0 * (tasa - LAG(tasa) OVER (ORDER BY semana)), 2) AS cambio_pp\nFROM semanal\nORDER BY semana;",
+      orden: true
+    },
+    {
+      id: "n7-08", nivel: 7, base: "contacto", titulo: "Llamadas transferidas por asesor y motivo",
+      enunciado: "Para cada asesor, encuentra el motivo con más llamadas <b>transferidas</b> (<code>transferida = 1</code>). Columnas: <code>asesor</code>, <code>motivo</code> y <code>transferidas</code>. Si dos motivos empatan, el primero en orden alfabético. Ordena por número de transferidas de mayor a menor y luego por nombre del asesor.",
+      concepto: "Patrón \"el primero de cada grupo\" otra vez, ahora sobre un conteo. Así se detecta dónde le falta formación a cada asesor.",
+      pistas: ["CTE 1: conteo de transferidas por asesor y motivo.", "CTE 2: <code>ROW_NUMBER() OVER (PARTITION BY asesor ORDER BY transferidas DESC, motivo)</code> y quédate con 1."],
+      solucion: "WITH conteo AS (\n  SELECT a.id, a.nombre AS asesor, l.motivo, COUNT(*) AS transferidas\n  FROM llamadas l\n  JOIN asesores a ON a.id = l.asesor_id\n  WHERE l.transferida = 1\n  GROUP BY a.id, a.nombre, l.motivo\n),\nnumerados AS (\n  SELECT asesor, motivo, transferidas,\n         ROW_NUMBER() OVER (PARTITION BY id ORDER BY transferidas DESC, motivo) AS rn\n  FROM conteo\n)\nSELECT asesor, motivo, transferidas\nFROM numerados\nWHERE rn = 1\nORDER BY transferidas DESC, asesor;",
       orden: true
     }
   ];
