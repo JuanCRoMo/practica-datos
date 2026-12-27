@@ -82,7 +82,7 @@
       $("etiquetaBase").textContent = "todas las tablas";
       $("estadoEjercicio").textContent = "";
       $("tituloEjercicio").textContent = "Zona libre";
-      $("enunciado").innerHTML = "<p>Escribe cualquier consulta sobre las 8 tablas. Ideal para explorar los datos o repasar algo que viste en un curso.</p>";
+      $("enunciado").innerHTML = "<p>Escribe cualquier consulta sobre las 11 tablas. Ideal para explorar los datos o repasar algo que viste en un curso.</p>";
       $("concepto").classList.add("oculto");
       ["btnComprobar", "btnPista", "btnSolucion"].forEach((b) => ($(b).disabled = true));
       $("editor").value = estado.codigoLibre || "SELECT *\nFROM muestras\nLIMIT 10;";
@@ -94,7 +94,7 @@
     const i = infoEj(e.id);
     const nivel = NIVELES.find((n) => n.id === e.nivel);
     $("etiquetaNivel").textContent = "Nivel " + nivel.id + " · " + nivel.nombre;
-    $("etiquetaBase").textContent = e.base === "agua" ? "💧 Calidad del agua" : "🚲 Domicilios";
+    $("etiquetaBase").textContent = { agua: "💧 Calidad del agua", domicilios: "🚲 Domicilios", contacto: "🎧 Contact center" }[e.base] || e.base;
     $("estadoEjercicio").textContent = i.resuelto ? (i.vioSolucion ? "Resuelto (con solución vista)" : "✅ Resuelto") : "";
     $("tituloEjercicio").textContent = e.titulo;
     $("enunciado").innerHTML = "<p>" + e.enunciado + "</p>" + (e.orden ? "<p class='pequeno'>Aquí el orden de las filas sí cuenta.</p>" : "<p class='pequeno'>Aquí el orden de las filas no cuenta.</p>");
