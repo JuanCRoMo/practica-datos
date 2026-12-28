@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repaso de ITIL 4 para entrevistas de mesa de ayuda y soporte TI</title>
+  <meta name="description" content="Repaso corto de ITIL 4 para entrevistas de mesa de ayuda y soporte TI: incidentes, problemas, solicitudes, SLA, niveles de soporte, cambios y preguntas tipo.">
+  <link rel="stylesheet" href="../estilos.css">
+  <style>
+    .indice a { display: inline-block; margin: 2px 10px 2px 0; }
+    table.tabla { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    table.tabla th, table.tabla td { border: 1px solid var(--borde); padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.tabla th { background: var(--panel-2); }
+    .caso { border: 1px solid var(--borde); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .opciones label { display: block; margin: 5px 0; }
+    .pregunta textarea { width: 100%; min-height: 100px; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--borde); background: var(--codigo); color: var(--texto); }
+    .pregunta h4 { margin: 0 0 4px; }
+    td.p1 { font-weight: 700; color: var(--error); } td.p2 { font-weight: 700; color: var(--aviso); }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>🛠️ Repaso de ITIL 4</h1>
+      <nav>
+        <a href="../">Inicio</a>
+        <a href="./">Preparación de entrevistas</a>
+        <a href="../cursos.html">Cursos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Para qué es esta página</h2>
+      <p>Un repaso de 30 a 45 minutos de lo que más preguntan en entrevistas de <b>mesa de ayuda, soporte TI y analista de servicios</b>. No reemplaza el curso de ITIL: es para tener los conceptos frescos y responder con las palabras correctas.</p>
+      <p class="pequeno"><b>ITIL 4 o ITIL 5:</b> en 2026 salió ITIL versión 5, que mantiene los principios y el sistema de valor de ITIL 4 y agrega guías sobre IA y gestión de productos. ITIL 4 Foundation sigue siendo válido, y en las entrevistas se sigue usando el vocabulario de ITIL 4 que repasas aquí. Fuente: <a href="https://www.globalknowledge.com/en-us/certifications/certification-training/itil/itil-version-5-certification-faq" rel="noopener">preguntas frecuentes de ITIL versión 5 (Global Knowledge)</a>.</p>
+      <p class="indice pequeno">
+        <a href="#conceptos">1. Incidente, problema, solicitud</a>
+        <a href="#prioridad">2. Prioridad y SLA</a>
+        <a href="#niveles">3. Niveles y escalamiento</a>
+        <a href="#cambios">4. Gestión de cambios</a>
+        <a href="#marco">5. El marco de ITIL 4</a>
+        <a href="#metricas">6. Indicadores</a>
+        <a href="#quiz">7. Comprueba</a>
+        <a href="#preguntas">8. Preguntas tipo</a>
+      </p>
+    </section>
+
+    <section class="tarjeta" id="conceptos">
+      <h2>1. Incidente, problema, solicitud y evento</h2>
+      <p>La pregunta que nunca falta. Apréndete la diferencia con un ejemplo de cada uno.</p>
+      <table class="tabla">
+        <tr><th>Término</th><th>Qué es en ITIL 4</th><th>Ejemplo</th><th>Objetivo</th></tr>
+        <tr><td><b>Incidente</b></td><td>Una interrupción no planeada de un servicio, o una baja en su calidad.</td><td>Un usuario no puede abrir el correo.</td><td>Restablecer el servicio <b>lo más rápido posible</b>, aunque sea con una solución temporal.</td></tr>
+        <tr><td><b>Problema</b></td><td>La causa, real o posible, de uno o más incidentes.</td><td>El correo se cae todos los lunes porque se llena un disco.</td><td>Encontrar la <b>causa de fondo</b> y eliminarla para que no vuelva a pasar.</td></tr>
+        <tr><td><b>Error conocido</b></td><td>Un problema que ya se analizó y tiene causa identificada, pero aún no se corrige.</td><td>Se sabe que es el disco; mientras lo cambian, se libera espacio cada domingo.</td><td>Documentar la causa y la <b>solución temporal</b> (workaround).</td></tr>
+        <tr><td><b>Solicitud de servicio</b></td><td>Un pedido del usuario que hace parte del servicio normal: información, acceso, un cambio estándar.</td><td>Crear un usuario nuevo, instalar un programa autorizado, restablecer una contraseña.</td><td>Cumplir el pedido según el procedimiento acordado.</td></tr>
+        <tr><td><b>Evento</b></td><td>Un cambio de estado que importa para un servicio o equipo.</td><td>El monitoreo avisa que un servidor llegó al 90 % de disco.</td><td>Detectar a tiempo y actuar antes de que haya incidente.</td></tr>
+        <tr><td><b>Incidente mayor</b></td><td>Un incidente de impacto alto que necesita un procedimiento especial y comunicación constante.</td><td>Se cae el sistema de facturación para toda la empresa.</td><td>Coordinar un equipo dedicado y avisar a los afectados.</td></tr>
+      </table>
+      <div class="caso"><b>Cómo decirlo en una frase:</b> "En un incidente busco que el usuario vuelva a trabajar rápido; en un problema busco por qué pasa para que no se repita. Una solicitud no es una falla: es algo que el usuario pide y que ya está previsto en el servicio."</div>
+    </section>
+
+    <section class="tarjeta" id="prioridad">
+      <h2>2. Prioridad y acuerdos de nivel de servicio</h2>
+      <p><b>Prioridad = impacto × urgencia.</b> El impacto es a cuántas personas o procesos afecta; la urgencia, qué tan rápido se necesita la solución. Cada empresa define su matriz; esta es la más común:</p>
+      <table class="tabla">
+        <tr><th>Impacto \ Urgencia</th><th>Alta</th><th>Media</th><th>Baja</th></tr>
+        <tr><th>Alto (toda una sede o un servicio clave)</th><td class="p1">P1 Crítica</td><td class="p2">P2 Alta</td><td>P3 Media</td></tr>
+        <tr><th>Medio (un área o un grupo)</th><td class="p2">P2 Alta</td><td>P3 Media</td><td>P4 Baja</td></tr>
+        <tr><th>Bajo (una persona)</th><td>P3 Media</td><td>P4 Baja</td><td>P4 Baja</td></tr>
+      </table>
+      <ul>
+        <li><b>SLA</b> (acuerdo de nivel de servicio): lo que TI promete al cliente, por ejemplo "P1: respuesta en 15 minutos y solución en 4 horas".</li>
+        <li><b>OLA</b> (acuerdo de nivel operativo): el acuerdo entre equipos internos de TI para poder cumplir el SLA, por ejemplo entre la mesa de ayuda y el equipo de redes.</li>
+        <li><b>UC</b> (contrato de soporte): el contrato con un proveedor externo, por ejemplo el que repara las impresoras.</li>
+        <li><b>Tiempo de respuesta</b> es cuánto tardas en tomar el caso; <b>tiempo de solución</b>, cuánto tardas en resolverlo. Son dos cosas distintas.</li>
+      </ul>
+    </section>
+
+    <section class="tarjeta" id="niveles">
+      <h2>3. Niveles de soporte y escalamiento</h2>
+      <table class="tabla">
+        <tr><th>Nivel</th><th>Quién</th><th>Qué hace</th></tr>
+        <tr><td><b>Nivel 0</b></td><td>El mismo usuario</td><td>Autoservicio: portal, base de conocimiento, restablecer su contraseña, chatbot.</td></tr>
+        <tr><td><b>Nivel 1</b></td><td>Mesa de ayuda</td><td>Recibe, registra, clasifica y prioriza; resuelve lo conocido (contraseñas, Office, impresoras, conexión) y escala lo demás.</td></tr>
+        <tr><td><b>Nivel 2</b></td><td>Soporte especializado</td><td>Casos técnicos más profundos: servidores, redes, aplicaciones, visitas en sitio.</td></tr>
+        <tr><td><b>Nivel 3</b></td><td>Expertos o proveedores</td><td>Desarrolladores, fabricantes, arquitectos: fallas de fondo y cambios grandes.</td></tr>
+      </table>
+      <ul>
+        <li><b>Escalamiento funcional:</b> pasar el caso a un equipo con más conocimiento técnico (de nivel 1 a nivel 2).</li>
+        <li><b>Escalamiento jerárquico:</b> avisar a un jefe porque hay riesgo de incumplir el SLA o el impacto es grande.</li>
+        <li><b>Shift-left:</b> llevar la solución a un nivel más bajo y barato. Por ejemplo, que el nivel 1 resuelva algo que antes iba al 2, o que el usuario lo haga solo con un artículo de la base de conocimiento.</li>
+      </ul>
+      <h3>Ciclo de vida de un ticket</h3>
+      <p>Registrar → clasificar y priorizar → diagnóstico inicial → escalar si hace falta → investigar y resolver → <b>confirmar con el usuario</b> → cerrar y documentar. Un ticket bien documentado dice qué pasó, qué se probó, qué funcionó y a quién se escaló.</p>
+    </section>
+
+    <section class="tarjeta" id="cambios">
+      <h2>4. Gestión de cambios (habilitación del cambio)</h2>
+      <p>En ITIL 4 la práctica se llama <b>habilitación del cambio</b> (change enablement; en la primera edición de ITIL 4 se llamaba control de cambios). Su objetivo es que los cambios salgan bien: evaluar el riesgo, autorizarlos y programarlos.</p>
+      <table class="tabla">
+        <tr><th>Tipo</th><th>Qué es</th><th>Ejemplo</th></tr>
+        <tr><td><b>Estándar</b></td><td>De bajo riesgo, ya preaprobado; se hace siguiendo un procedimiento.</td><td>Instalar un programa del catálogo, crear un usuario.</td></tr>
+        <tr><td><b>Normal</b></td><td>Necesita evaluación y autorización de una autoridad de cambios (a veces llamada CAB).</td><td>Actualizar el sistema operativo de los servidores.</td></tr>
+        <tr><td><b>De emergencia</b></td><td>Hay que hacerlo ya para resolver un incidente o un riesgo; tiene una autorización más rápida.</td><td>Aplicar un parche de seguridad urgente.</td></tr>
+      </table>
+      <p><b>Regla de oro para el nivel 1:</b> no hagas cambios en equipos o sistemas que no estén aprobados o que no sean cambios estándar, aunque "sea rápido".</p>
+    </section>
+
+    <section class="tarjeta" id="marco">
+      <h2>5. El marco de ITIL 4 en una página</h2>
+      <p><b>Sistema de valor del servicio (SVS):</b> cómo todas las piezas trabajan juntas para crear valor. Incluye los principios guía, el gobierno, la cadena de valor, las prácticas y la mejora continua.</p>
+      <h3>Los 7 principios guía</h3>
+      <ol>
+        <li>Enfocarse en el valor.</li>
+        <li>Comenzar donde se está.</li>
+        <li>Avanzar de forma iterativa con retroalimentación.</li>
+        <li>Colaborar y promover la visibilidad.</li>
+        <li>Pensar y trabajar de forma holística.</li>
+        <li>Mantenerlo simple y práctico.</li>
+        <li>Optimizar y automatizar.</li>
+      </ol>
+      <h3>Las 4 dimensiones</h3>
+      <p>Organizaciones y personas; información y tecnología; socios y proveedores; flujos de valor y procesos.</p>
+      <h3>Las 6 actividades de la cadena de valor</h3>
+      <p>Planificar; mejorar; involucrar (engage); diseñar y hacer la transición; obtener o construir; entregar y dar soporte.</p>
+      <h3>Prácticas que más importan en soporte</h3>
+      <p>Mesa de servicio, gestión de incidentes, gestión de problemas, gestión de solicitudes de servicio, habilitación del cambio, gestión de niveles de servicio, gestión del conocimiento, gestión de activos de TI y monitoreo y gestión de eventos. ITIL 4 tiene 34 prácticas en total.</p>
+    </section>
+
+    <section class="tarjeta" id="metricas">
+      <h2>6. Indicadores de una mesa de ayuda</h2>
+      <table class="tabla">
+        <tr><th>Indicador</th><th>Qué mide</th></tr>
+        <tr><td><b>FCR</b> (resolución en el primer contacto)</td><td>% de casos resueltos sin escalar ni volver a llamar.</td></tr>
+        <tr><td><b>Cumplimiento de SLA</b></td><td>% de casos atendidos y resueltos dentro del tiempo acordado.</td></tr>
+        <tr><td><b>MTTR</b> (tiempo medio de resolución)</td><td>Promedio de tiempo desde que se abre hasta que se resuelve un caso.</td></tr>
+        <tr><td><b>Backlog</b></td><td>Casos abiertos acumulados sin resolver.</td></tr>
+        <tr><td><b>Tasa de reapertura</b></td><td>% de casos cerrados que el usuario vuelve a abrir: señal de cierres sin confirmar.</td></tr>
+        <tr><td><b>CSAT</b></td><td>Satisfacción del usuario con la atención.</td></tr>
+      </table>
+      <p class="pequeno">Si te preguntan por datos, conecta con lo que sabes: "podría sacar estos indicadores de la herramienta de tickets con SQL o Excel y ver qué tipo de caso consume más tiempo".</p>
+    </section>
+
+    <section class="tarjeta" id="quiz">
+      <h2>7. Comprueba</h2>
+      <div id="quizItil"></div>
+      <p class="pequeno" id="puntaje"></p>
+    </section>
+
+    <section class="tarjeta" id="preguntas">
+      <h2>8. Preguntas tipo de entrevista</h2>
+      <p>Escribe tu respuesta, léela en voz alta en menos de 2 minutos y pide retroalimentación a tu tutor. Se guarda solo en este navegador.</p>
+      <div id="listaPreguntas"></div>
+    </section>
+  </main>
+  <footer class="pie pequeno">ITIL® es una marca registrada de PeopleCert. Este repaso es material de estudio propio y no es contenido oficial.</footer>
+  <script src="../tutor.js"></script>
+  <script src="itil.js"></script>
+</body>
+</html>
