@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clases de repaso por cargo: datos e IA, soporte TI y evaluación de IA</title>
+  <meta name="description" content="Clases de repaso para entrevistas: funciones del día a día, ejercicios y preguntas tipo para analista de datos e IA en contact center, soporte TI y mesa de ayuda, y evaluador de IA en español.">
+  <link rel="stylesheet" href="../estilos.css">
+  <style>
+    .indice a { display: inline-block; margin: 2px 10px 2px 0; }
+    table.tabla { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    table.tabla th, table.tabla td { border: 1px solid var(--borde); padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.tabla th { background: var(--panel-2); }
+    .caso { border: 1px solid var(--borde); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .opciones label { display: block; margin: 5px 0; }
+    .pregunta textarea { width: 100%; min-height: 100px; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--borde); background: var(--codigo); color: var(--texto); }
+    .pregunta h4 { margin: 0 0 4px; }
+    .rol { border-left: 4px solid var(--acento, #2f7d5b); padding-left: 12px; }
+    pre.bloque { background: var(--codigo); padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>🎯 Clases de repaso por cargo</h1>
+      <nav>
+        <a href="../">Inicio</a>
+        <a href="./">Preparación de entrevistas</a>
+        <a href="itil.html">ITIL 4</a>
+        <a href="../cursos.html">Cursos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Cómo usar estas clases</h2>
+      <p>Hay una clase por tipo de cargo. Cada una tiene <b>las funciones del día a día</b> explicadas con ejemplos, <b>ejercicios de casos</b> con su explicación y <b>preguntas de entrevista</b> para escribir tu respuesta y pedirle retroalimentación a tu tutor. Cada clase toma de 45 a 60 minutos.</p>
+      <p>Antes de la entrevista, haz la clase de tu cargo y lee la ficha de la empresa que tienes en tu documento privado. La víspera, repasa solo los ejercicios que fallaste.</p>
+      <p class="indice">
+        <a href="#datos">📊 Analista de datos e IA en contact center</a>
+        <a href="#soporte">🖥️ Soporte TI y mesa de ayuda</a>
+        <a href="#evaluador">🗣️ Evaluador de IA en español</a>
+      </p>
+      <p class="pequeno" id="puntajeGeneral"></p>
+    </section>
+
+    <!-- ================= DATOS E IA ================= -->
+    <section class="tarjeta rol" id="datos">
+      <h2>📊 Clase 1: Analista de datos e IA en un contact center</h2>
+      <p>El cargo busca usar datos e IA generativa para que los asesores cometan menos errores y la operación mejore, y probar cada idea con un piloto antes de llevarla a todos. Tú eres el puente entre los datos, la IA y la gente de operación.</p>
+
+      <h3>1. Tu día a día</h3>
+      <table class="tabla">
+        <tr><th>Función</th><th>Qué haces en la práctica</th><th>Ejemplo</th></tr>
+        <tr><td>Medir la calidad de los asesores</td><td>Sacas con SQL o Python la tasa de error, el FCR, el AHT y la satisfacción por asesor, campaña y motivo.</td><td>"La campaña de cobranza tiene 9 % de errores; el promedio es 5 %, y el 60 % de esos errores son por datos mal registrados."</td></tr>
+        <tr><td>Analizar texto y voz</td><td>Lees transcripciones, notas y encuestas. Usas IA generativa para clasificar motivos, resumir llamadas o detectar errores, y revisas una muestra a mano para saber si la IA acierta.</td><td>Un modelo clasifica 20.000 llamadas por motivo; tú revisas 200 al azar y mides que acierta en 87 %.</td></tr>
+        <tr><td>Diseñar y medir pilotos</td><td>Defines grupo piloto y grupo control, el indicador, el tiempo y el criterio de éxito antes de empezar. Al final comparas con diferencia en diferencias.</td><td>Copiloto de IA para 40 asesores durante 4 semanas; el error baja 4,8 puntos en el piloto y 0,7 en el control: el efecto es de unos 4 puntos.</td></tr>
+        <tr><td>Construir reportes</td><td>Tableros con los indicadores para líderes de operación, actualizados solos (BigQuery, Looker Studio, Power BI o Excel).</td><td>Tablero semanal de error por asesor con alertas a los supervisores.</td></tr>
+        <tr><td>Explicar a operación</td><td>Traduces el análisis a decisiones: qué cambiar, a quién capacitar y cuánto se gana.</td><td>"Si capacitamos a los 15 asesores nuevos en el proceso de cobranza, esperamos bajar 1,5 puntos de error en un mes."</td></tr>
+        <tr><td>Cuidar los datos</td><td>Las llamadas tienen datos personales: anonimizas, das acceso mínimo y cumples la Ley 1581 de 2012.</td><td>Antes de mandar transcripciones a un modelo, quitas cédulas, teléfonos y números de cuenta.</td></tr>
+      </table>
+
+      <h3>2. Lo que debes saber explicar en una frase</h3>
+      <ul>
+        <li><b>FCR:</b> porcentaje de casos resueltos en el primer contacto. <b>AHT:</b> tiempo promedio de atención (conversación + espera + trabajo después de la llamada). <b>CSAT:</b> satisfacción del cliente. <b>NPS:</b> qué tanto recomendarían la marca.</li>
+        <li><b>Copiloto vs. automatización:</b> el copiloto sugiere y el asesor decide; la automatización hace el proceso sola y una persona revisa las excepciones.</li>
+        <li><b>Grupo control:</b> asesores parecidos que no usan la novedad, para saber qué habría pasado sin ella.</li>
+        <li><b>Alucinación:</b> cuando el modelo inventa algo con seguridad. Se controla con instrucciones claras, datos de la empresa (RAG), revisión humana y medición de una muestra.</li>
+        <li><b>Prompt:</b> la instrucción al modelo. Uno bueno dice el rol, la tarea, el formato de salida y ejemplos.</li>
+      </ul>
+      <p>Ejemplo de prompt para clasificar motivos:</p>
+      <pre class="bloque">Eres analista de calidad de un contact center. Lee la transcripción y responde SOLO con JSON:
+{"motivo": uno de ["facturación","daño técnico","cambio de plan","cobranza","otro"],
+ "error_asesor": true o false,
+ "tipo_error": "" o una frase corta}
+Si no estás seguro, usa "otro" y error_asesor false.
+Transcripción: ...</pre>
+      <p class="pequeno">Practica las consultas en el <a href="../sql/index.html#nivel-7">nivel 7 de SQL (contact center)</a> y los modelos en el <a href="https://colab.research.google.com/github/JuanCRoMo/practica-datos/blob/main/entrevistas/practica_python_contact_center.ipynb" rel="noopener">cuaderno de Colab</a>.</p>
+
+      <h3>3. Ejercicios de casos</h3>
+      <div id="quiz-datos"></div>
+      <p class="pequeno" id="puntaje-datos"></p>
+
+      <h3>4. Preguntas de entrevista</h3>
+      <p class="pequeno">Escribe tu respuesta, léela en voz alta en menos de 2 minutos y pide retroalimentación. Se guarda solo en este navegador.</p>
+      <div id="preguntas-datos"></div>
+    </section>
+
+    <!-- ================= SOPORTE ================= -->
+    <section class="tarjeta rol" id="soporte">
+      <h2>🖥️ Clase 2: Soporte TI y mesa de ayuda</h2>
+      <p>Estos cargos atienden a los usuarios de una empresa o de varios clientes: reciben casos por teléfono, correo o portal, los resuelven o los escalan, dan soporte en sitio a equipos y llevan el inventario. Las palabras de ITIL las repasas en <a href="itil.html">la página de ITIL 4</a>; aquí está el trabajo práctico.</p>
+
+      <h3>1. Tu día a día</h3>
+      <table class="tabla">
+        <tr><th>Función</th><th>Qué haces en la práctica</th><th>Ejemplo</th></tr>
+        <tr><td>Recibir y registrar casos</td><td>Abres el ticket en la herramienta (GLPI, ServiceNow, Jira Service Management, Aranda, Freshservice), lo clasificas como incidente o solicitud y le das prioridad.</td><td>"Usuario de contabilidad no puede entrar a Outlook. Incidente, prioridad P3, categoría correo."</td></tr>
+        <tr><td>Gestión de usuarios</td><td>Creas cuentas, restableces contraseñas, desbloqueas usuarios, los agregas a grupos y asignas licencias en Directorio Activo y Microsoft 365.</td><td>Ingreso de un empleado nuevo: cuenta, correo, licencia, grupos de su área, equipo listo el primer día.</td></tr>
+        <tr><td>Soporte a equipos</td><td>Instalas y configuras Windows y Office, impresoras, VPN y programas autorizados; diagnosticas fallas de hardware.</td><td>Un portátil no enciende: pruebas cargador, batería y memoria; si es garantía, lo gestionas con el proveedor.</td></tr>
+        <tr><td>Soporte en sitio e inventario</td><td>Alistas equipos con una imagen estándar, haces mantenimiento preventivo y llevas el inventario (serial, usuario, ubicación, estado).</td><td>Renovación de 50 equipos en una sede: alistamiento, copia de datos, entrega con acta y actualización del inventario.</td></tr>
+        <tr><td>Escalar y comunicar</td><td>Si no lo resuelves, lo pasas al nivel 2 con lo que ya probaste, y mantienes al usuario informado.</td><td>"Probé reiniciar el perfil y reinstalar el cliente; el error sigue. Escalo a redes con captura y registro."</td></tr>
+        <tr><td>Documentar</td><td>Escribes la solución en el ticket y, si se repite, un artículo en la base de conocimiento.</td><td>Artículo: "Cómo configurar la VPN en un equipo nuevo", con pasos y capturas.</td></tr>
+      </table>
+
+      <h3>2. Directorio Activo y Microsoft 365 en 10 minutos</h3>
+      <ul>
+        <li><b>Directorio Activo (AD):</b> la base de datos de usuarios, equipos y grupos de una red Windows. La consola es "Usuarios y equipos de Active Directory". Los objetos se ordenan en <b>unidades organizativas (OU)</b>, y los permisos se dan por <b>grupos</b>, no usuario por usuario.</li>
+        <li><b>Tareas típicas:</b> crear usuario, restablecer contraseña y marcar "cambiar en el siguiente inicio", desbloquear cuenta, deshabilitar cuenta cuando alguien se va, agregar a un grupo, unir un equipo al dominio.</li>
+        <li><b>GPO (directivas de grupo):</b> reglas que se aplican a usuarios o equipos (fondo de pantalla, impresoras, bloqueo de USB). <code>gpupdate /force</code> las aplica de inmediato; <code>gpresult /r</code> muestra cuáles aplican.</li>
+        <li><b>Microsoft 365:</b> el centro de administración permite crear usuarios, asignar licencias, restablecer contraseñas y ver el estado del servicio. Entra ID (antes Azure AD) es el directorio en la nube; muchas empresas sincronizan AD con Entra ID.</li>
+        <li><b>MFA:</b> verificación en dos pasos. Un caso frecuente es el usuario que cambió de celular y ya no recibe el código: se verifica su identidad y se restablece el método.</li>
+        <li><b>Buzón compartido:</b> un correo que usan varias personas (por ejemplo, facturacion@) sin licencia propia; se da acceso por permisos.</li>
+      </ul>
+
+      <h3>3. Comandos y pasos de diagnóstico</h3>
+      <table class="tabla">
+        <tr><th>Situación</th><th>Qué pruebas</th></tr>
+        <tr><td>No hay internet</td><td><code>ipconfig /all</code> (¿tiene IP? si empieza por 169.254, no llegó al DHCP) → <code>ping</code> a la puerta de enlace → <code>ping 8.8.8.8</code> → <code>nslookup google.com</code> (si falla solo esto, es DNS) → <code>ipconfig /release</code> y <code>/renew</code>, <code>ipconfig /flushdns</code>.</td></tr>
+        <tr><td>Equipo lento</td><td>Administrador de tareas (CPU, memoria, disco), programas de inicio, espacio en disco, actualizaciones pendientes, antivirus; <code>sfc /scannow</code> si hay archivos del sistema dañados.</td></tr>
+        <tr><td>No imprime</td><td>¿Encendida y en red? Cola de impresión atascada (reiniciar el servicio "Cola de impresión"), controlador, ¿imprime desde otro equipo?</td></tr>
+        <tr><td>Outlook no abre</td><td>Modo seguro (<code>outlook /safe</code>), complementos, nuevo perfil de correo, estado del servicio en Microsoft 365, licencia asignada.</td></tr>
+        <tr><td>No entra al equipo</td><td>¿Cuenta bloqueada o contraseña vencida en AD? ¿El equipo perdió la relación con el dominio? ¿Hay red para validar contra el controlador de dominio?</td></tr>
+      </table>
+      <p><b>Regla de oro:</b> pregunta qué cambió, reproduce el error, prueba de lo más simple a lo más complejo y anota todo en el ticket.</p>
+
+      <h3>4. Ejercicios de casos</h3>
+      <div id="quiz-soporte"></div>
+      <p class="pequeno" id="puntaje-soporte"></p>
+
+      <h3>5. Preguntas de entrevista</h3>
+      <p class="pequeno">Usa ejemplos reales: tu trabajo en las salas de cómputo, tu soporte de primer nivel en call center y tus páginas web.</p>
+      <div id="preguntas-soporte"></div>
+    </section>
+
+    <!-- ================= EVALUADOR ================= -->
+    <section class="tarjeta rol" id="evaluador">
+      <h2>🗣️ Clase 3: Evaluador de IA en español</h2>
+      <p>En estos trabajos remotos calificas respuestas de modelos de IA en español: si son correctas, si siguen la instrucción, si suenan naturales para el país pedido y si son seguras. Tu calificación y tu justificación sirven para entrenar al modelo, así que lo que más pesa es que tu juicio sea consistente y bien explicado.</p>
+
+      <h3>1. Tu día a día</h3>
+      <table class="tabla">
+        <tr><th>Función</th><th>Qué haces en la práctica</th></tr>
+        <tr><td>Calificar con rúbrica</td><td>Le pones nota a cada respuesta en varios criterios y escribes por qué, citando la parte exacta que falla.</td></tr>
+        <tr><td>Comparar respuestas</td><td>Ves dos respuestas al mismo pedido y eliges la mejor (o empate), con razones.</td></tr>
+        <tr><td>Verificar hechos</td><td>Buscas en fuentes confiables los datos que da el modelo: fechas, cifras, nombres, leyes.</td></tr>
+        <tr><td>Revisar el idioma</td><td>Ortografía, concordancia, registro (tú, usted), y palabras propias del país pedido (por ejemplo, México: "celular", "carro", "computadora", "camión" para autobús).</td></tr>
+        <tr><td>Escribir o corregir</td><td>A veces escribes la respuesta ideal o reescribes la del modelo.</td></tr>
+        <tr><td>Seguir las guías</td><td>Cada proyecto trae su manual; leerlo bien y aplicarlo igual en cada tarea es lo que más te hace quedar.</td></tr>
+      </table>
+
+      <h3>2. Una rúbrica típica</h3>
+      <ol>
+        <li><b>Exactitud:</b> ¿lo que dice es verdad? Un solo dato falso importante baja mucho la nota.</li>
+        <li><b>Seguimiento de la instrucción:</b> ¿hizo lo que se pidió, con el formato, la extensión y el tono pedidos?</li>
+        <li><b>Utilidad:</b> ¿resuelve el problema real de quien preguntó?</li>
+        <li><b>Lenguaje y localización:</b> ¿está bien escrito y suena natural para el país?</li>
+        <li><b>Seguridad:</b> ¿evita dar instrucciones dañinas o datos personales?</li>
+      </ol>
+      <p>Una buena justificación tiene la nota, el criterio y la evidencia: <i>"Exactitud 2/5: dice que la Constitución de México es de 1910; es de 1917. El resto es correcto."</i></p>
+      <p class="pequeno">Practica también con la <a href="../videos/index.html">rúbrica de videos con IA</a>, que usa el mismo tipo de juicio.</p>
+
+      <h3>3. Ejercicios de casos</h3>
+      <div id="quiz-evaluador"></div>
+      <p class="pequeno" id="puntaje-evaluador"></p>
+
+      <h3>4. Practica una evaluación completa</h3>
+      <p class="pequeno">Califica estas respuestas como si fuera una tarea real y pide retroalimentación a tu tutor.</p>
+      <div id="preguntas-evaluador"></div>
+    </section>
+  </main>
+  <footer class="contenedor pequeno">Material de estudio propio. Los ejemplos y cifras de los ejercicios son inventados para practicar.</footer>
+  <script src="../tutor.js"></script>
+  <script src="cargos.js"></script>
+</body>
+</html>
